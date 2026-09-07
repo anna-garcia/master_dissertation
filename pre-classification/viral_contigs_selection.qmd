@@ -1,0 +1,17 @@
+diamond_tables <- lapply(BLASTx, function(x){
+    tab <- read_tsv(x) |> suppressMessages() 
+    samplename <- str_extract(x, "(A_1_|A_3_|A_4_|A_5_|A_7_|A_17_)")
+    samplename <- sub("_$","",samplename)
+    tab  <- tab |> mutate(sample=samplename) |> relocate(sample)
+    tab <- as.data.frame(tab)
+    
+    viruses <-  tab |> filter(str_detect(sscinames, "vir|Riboviria") & str_detect(sphylums, "vir|0")) |> group_by(qseqid, contig_length, sample) |> summarise(n=n())
+
+    viruses <- viruses[c("sample", "qseqid")] 
+    viruses$qseqid <- str_sort(viruses$qseqid, numeric = TRUE)
+
+    viruses
+})
+names(diamond_tables) = c("A_1","A_17","A_3","A_4","A_5","A_7")
+
+diamond_tables
