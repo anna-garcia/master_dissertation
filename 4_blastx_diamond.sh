@@ -14,7 +14,7 @@ do
   out2=${sample}.blastx.log
   ## diamond blastp text parameters
   db="/data3/databases/ncbi_clust_nr/nr_cluster_seq"
-  columns="qtitle sseqid stitle qcovhsp evalue bitscore pident length nident staxids sscinames sskingdoms sphylums"
+  columns="qtitle sseqid stitle qcovhsp evalue bitscore pident length nident staxids sscinames sphylums"
   
   echo $name
   if [ ! -f $out1 ]; then
