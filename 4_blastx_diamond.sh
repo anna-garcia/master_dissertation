@@ -18,6 +18,6 @@ do
   
   #echo $bn $name $sample
   if [ ! -f $out1 ]; then
-    diamond blastx -p 20 --sensitive --verbose -q $i -d $db -f 6 $columns -o $out1 2> $out2
+    diamond blastx -p 20 --sensitive --verbose --log -q $i -d $db -f 6 $columns -o $out1 2> $out2
   fi  
 done
